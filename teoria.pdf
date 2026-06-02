@@ -1,0 +1,33 @@
+<?php
+// ============================================================
+// O QUE É PDO?
+// Extensão do PHP com interface uniforme para qualquer banco.
+// Conceitos: Conexão → Prepared Statements → Fetch
+// ============================================================
+// PDO x mysqli
+// - mysqli só funciona com MySQL, PDO suporta 12+ bancos
+// - Troca de banco apenas mudando o DSN
+// - PDO tem API mais limpa e prepared statements mais simples
+// - Frameworks modernos (Laravel, Symfony) usam PDO
+// - mysqli_* foi abandonado pela comunidade
+// ============================================================
+
+// 2. SELECT COM FILTROS NOMEADOS (proteção contra SQL Injection)
+$stmt = $pdo->prepare('SELECT * FROM usuarios WHERE idade > :idade AND cidade = :cidade');
+$stmt->execute([':idade' => 18, ':cidade' => 'São Paulo']);
+$dados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+print_r($dados);
+
+// 3. SELECT COM FILTRO POSICIONAL
+$stmt = $pdo->prepare('SELECT * FROM usuarios WHERE id = ?');
+$stmt->execute([1]);
+$usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+print_r($usuario);
+
+// ============================================================
+// POR QUE NÃO USAR mysqli?
+// - Preso ao MySQL, sem portabilidade
+// - API inferior e verbosa
+// - Comunidade e frameworks migraram pro PDO
+// - PDO é mais seguro e moderno
+// ============================================================
